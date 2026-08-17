@@ -1,0 +1,351 @@
+/* styles.css */
+/* Paleta: azul oscuro, naranjo de acento, gris para texto secundario */
+
+:root {
+  --color-primario: #1a3c5e;
+  --color-acento: #e67e22;
+  --color-texto-secundario: #6b7280;
+  --color-fondo: #ffffff;
+  --color-borde: #e5e7eb;
+  --color-error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f9fafb;
+  color: #1f2937;
+}
+
+header {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 20px;
+  text-align: center;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.oculto {
+  display: none;
+}
+
+/* Estados de carga / error */
+.estado {
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-secundario);
+}
+
+.estado.error {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* Vista inicio */
+.buscador {
+  margin-bottom: 16px;
+}
+
+.input-busqueda {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1em;
+}
+
+.input-busqueda:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.sin-resultados {
+  text-align: center;
+  color: var(--color-texto-secundario);
+  margin-top: 16px;
+}
+
+#lista-lugares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card-lugar {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.card-lugar:hover {
+  border-color: var(--color-primario);
+}
+
+.card-lugar h3 {
+  margin: 0 0 8px 0;
+  color: var(--color-primario);
+}
+
+.temp-actual {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--color-acento);
+  margin: 4px 0;
+}
+
+.estado-actual {
+  color: var(--color-texto-secundario);
+  margin: 0;
+}
+
+/* Vista detalle */
+#btn-volver {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  color: var(--color-primario);
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+#btn-volver:hover {
+  border-color: var(--color-primario);
+}
+
+#contenido-detalle h2 {
+  color: var(--color-primario);
+  margin-bottom: 4px;
+}
+
+.temp-actual-detalle {
+  color: var(--color-acento);
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+#contenido-detalle h3 {
+  color: var(--color-primario);
+  margin-top: 24px;
+}
+
+.lista-pronostico {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.card-dia {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+.nombre-dia {
+  font-weight: bold;
+  margin: 0 0 6px 0;
+}
+
+.estado-dia {
+  color: var(--color-texto-secundario);
+  margin: 0 0 6px 0;
+}
+
+.temp-dia {
+  margin: 0;
+}
+
+.estadisticas {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.lista-conteo {
+  padding-left: 20px;
+  color: var(--color-texto-secundario);
+}
+
+.resumen {
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+/* Alertas de clima */
+.lista-alertas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-alertas li {
+  background-color: #fff7ed;
+  border: 1px solid var(--color-acento);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  color: var(--color-primario);
+}
+
+/* ---------- Módulo 7: navbar, login/registro y favoritos ---------- */
+
+/* Navbar */
+#nav-usuario {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+#nav-usuario a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95em;
+}
+
+#nav-usuario a:hover {
+  text-decoration: underline;
+}
+
+/* Selector de unidad °C / °F */
+.selector-unidad {
+  display: flex;
+  gap: 4px;
+}
+
+.selector-unidad button {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 3px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+}
+
+.selector-unidad button.activo {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+.nav-usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 0.95em;
+}
+
+.nav-usuario-info button {
+  background-color: var(--color-acento);
+  color: #ffffff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.nav-usuario-info button:hover {
+  opacity: 0.9;
+}
+
+/* Formularios de login / registro */
+.form-auth {
+  max-width: 320px;
+  margin: 0 auto;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.form-auth label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9em;
+  color: var(--color-texto-secundario);
+}
+
+.form-auth input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  margin-bottom: 14px;
+  font-family: inherit;
+  font-size: 1em;
+}
+
+.form-auth input:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.form-auth button {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.form-auth button:hover {
+  opacity: 0.9;
+}
+
+.form-auth button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error-login {
+  color: var(--color-error);
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+.link-secundario {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.9em;
+  color: var(--color-texto-secundario);
+}
+
+.ayuda-mock {
+  font-size: 0.8em;
+  color: var(--color-texto-secundario);
+}
+
+/* Favoritos */
+.preferencias-usuario {
+  text-align: center;
+  color: var(--color-texto-secundario);
+  margin-bottom: 20px;
+}

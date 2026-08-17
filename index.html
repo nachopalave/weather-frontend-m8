@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App de Clima - SPA</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <header>
+      <h1>App de Clima</h1>
+      <p>Clima actual y estadísticas semanales de distintas ciudades</p>
+      <nav-bar></nav-bar>
+    </header>
+
+    <main>
+      <router-view></router-view>
+    </main>
+  </div>
+
+  <!-- Vue 3, Vue Router y Vuex (CDN, sin build tools) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
+  <script src="https://unpkg.com/vuex@4/dist/vuex.global.js"></script>
+
+  <!-- Datos y lógica reutilizados de módulos anteriores -->
+  <script src="js/data.js"></script>
+  <script src="js/apiClient.js"></script>
+  <script src="js/weatherApp.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/state.js"></script>
+
+  <!-- Componentes de la SPA -->
+  <script src="js/components/Home.js"></script>
+  <script src="js/components/Detalle.js"></script>
+  <script src="js/components/Login.js"></script>
+  <script src="js/components/Registro.js"></script>
+  <script src="js/components/Favoritos.js"></script>
+  <script src="js/components/NavBar.js"></script>
+
+  <!-- Router y arranque de la app -->
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
